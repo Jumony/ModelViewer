@@ -172,6 +172,7 @@ int main(void) {
         shader.setMat4("view", view);
         shader.setMat4("model", backpackModelMat);
         shader.setVec3("lightColor", glm::vec3(1.0f));
+        shader.setVec3("lightPos", lightPos);
 
         backpack.Draw(shader);
 

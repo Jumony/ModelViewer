@@ -78,6 +78,8 @@ void Model::loadModel(std::string path) {
 void Model::processNode(aiNode* node, const aiScene* scene) {
     for (uint32_t i = 0; i < node->mNumMeshes; i++) {
         aiMesh* mesh = scene->mMeshes[node->mMeshes[i]];
+
+        // processMesh returns a Mesh so it calls mesh constructor which allocates GPU objects
         meshes.push_back(processMesh(mesh, scene));
     }
     for (uint32_t i = 0; i < node->mNumChildren; i++) {

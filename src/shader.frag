@@ -25,16 +25,23 @@ uniform vec3 lightColor;
 uniform vec3 lightPos;
 
 void main() {   
-    /* Debug Normal Maps
-    vec3 normalMap = texture(texture_normal[0], TexCoords).rgb;
-    FragColor = vec4(normalMap, 1.0);
-    */
+    bool normalDebug = false;
+
+    if (normalDebug) {
+        vec3 normalMap = texture(texture_normal[0], TexCoords).rgb;
+        FragColor = vec4(normalMap, 1.0);
+        return;
+    }
+
     vec4 color = vec4(0.0f);
 
     vec3 norm = normalize(Normal);
 
     if (normalCount > 0) {
         vec3 normalMap = texture(texture_normal[0], TexCoords).rgb;
+        // if working with a normal map that uses directx convention, uncomment this line to invert
+        // the normals green channel so that it is correct.
+        // normalMap.g = 1.0 - normalMap.g;
         normalMap = normalize(normalMap * 2.0 - 1.0);
         norm = normalize(TBN * normalMap);
     }
