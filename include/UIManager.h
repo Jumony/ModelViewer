@@ -23,6 +23,8 @@ class UIManager {
 
     glm::vec3 LightPosition();
 
+    Camera& GetCamera();
+
  private:
     Camera& camera;
     glm::vec3 modelPosition = glm::vec3(0.0f, 0.0f, 0.0f);

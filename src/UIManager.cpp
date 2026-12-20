@@ -61,6 +61,13 @@ void UIManager::RenderSettings() {
         if (ImGui::BeginTabItem("Camera Settings")) {
             ImGui::Text("Camera Settings");
             ImGui::Separator();
+
+            ImGui::Text("Camera Settings");
+            ImGui::PushID("CameraSettings");
+            ImGui::SliderFloat("FOV", &camera.fov, 1, 160);
+            ImGui::SliderFloat("Sensitivity", &camera.mouseSensitivity, 0.1, 1);
+            ImGui::InputFloat("Movement Speed", &camera.movementSpeed);
+            ImGui::PopID();
             ImGui::EndTabItem();
         }
 
@@ -84,4 +91,8 @@ glm::vec3 UIManager::ModelScale() {
 
 glm::vec3 UIManager::LightPosition() {
     return lightPosition;
+}
+
+Camera& UIManager::GetCamera() {
+    return camera;
 }

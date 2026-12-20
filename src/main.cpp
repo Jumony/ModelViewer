@@ -177,7 +177,7 @@ int main(int argc, char* argv[]) {
         glfwGetFramebufferSize(window, &width, &height);
 
         glm::mat4 projection;
-        projection = glm::perspective(glm::radians(camera.zoom), (float)width / (float)height, 0.1f, 100.0f);
+        projection = glm::perspective(glm::radians(camera.fov), (float)width / (float)height, 0.1f, 100.0f);
         glm::mat4 view;
         view = camera.GetViewMatrix();
 
