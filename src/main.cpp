@@ -70,7 +70,7 @@
 const int SCR_WIDTH = 800;
 const int SCR_HEIGHT = 600;
 
-Camera camera(glm::vec3(0.0f, 0.0f, 3.0f));
+Camera camera(glm::vec3(0.0f, 0.0f, 0.0f));
 float lastX = SCR_WIDTH / 2.0f;
 float lastY = SCR_HEIGHT / 2.0f;
 bool firstMouse = true;
@@ -83,7 +83,14 @@ void mouse_callback(GLFWwindow* window, double xpos, double ypos);
 void scroll_callback(GLFWwindow* window, double xoffset, double yoffset);
 void processInput(GLFWwindow* window);
 
-int main(void) {
+int main(int argc, char* argv[]) {
+    if (argc != 2) {
+        std::cerr << "Invalid Argument Count" << std::endl;
+        std::cerr << "Usage: " << argv[0] << " <model_path>" << std::endl;
+        return 1;
+    }
+    const char* model_path = argv[1];
+
     glfwInit();
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -120,6 +127,12 @@ int main(void) {
     glViewport(0, 0, SCR_WIDTH, SCR_HEIGHT);
     stbi_set_flip_vertically_on_load(true);
 
+    camera.Position = glm::vec3(0.0f, 7.0f, 15.0f);
+    camera.pitch = -21.0f;
+    // Changing pitch doesnt recalculate camera vectors, so we must call it after manually
+    // changing the pitch
+    camera.UpdateCameraVectors();
+
     Shader shader("src/shader.vert", "src/shader.frag");
     Shader lightSourceShader("src/lightSource.vert", "src/lightSource.frag");
 
@@ -132,8 +145,12 @@ int main(void) {
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
     glEnableVertexAttribArray(0);
 
+    Model model(model_path);
+
+    /*
     Model teapot("textures/teapot/utah_teapot.obj");
     Model backpack("textures/backpack/backpack.obj");
+    */
 
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_FRAMEBUFFER_SRGB);
@@ -164,23 +181,17 @@ int main(void) {
 
         shader.use();
 
-        glm::mat4 backpackModelMat = glm::mat4(1.0f);
-        backpackModelMat = glm::translate(backpackModelMat, glm::vec3(5.0f, 0.0f, -5.0f));
-        backpackModelMat = glm::scale(backpackModelMat, glm::vec3(1.0f, 1.0f, 1.0f));
+        glm::mat4 modelMat = glm::mat4(1.0f);
+        modelMat = glm::translate(modelMat, glm::vec3(0.0f, 0.0f, 0.0f));
+        modelMat = glm::scale(modelMat, glm::vec3(1.0f, 1.0f, 1.0f));
 
         shader.setMat4("projection", projection);
         shader.setMat4("view", view);
-        shader.setMat4("model", backpackModelMat);
+        shader.setMat4("model", modelMat);
         shader.setVec3("lightColor", glm::vec3(1.0f));
         shader.setVec3("lightPos", lightPos);
 
-        backpack.Draw(shader);
-
-        glm::mat4 teapotModelMat = glm::mat4(1.0f);
-        teapotModelMat = glm::translate(teapotModelMat, glm::vec3(-5.0f, -1.0f, -5.0f));
-        shader.setMat4("model", teapotModelMat);
-
-        teapot.Draw(shader);
+        model.Draw(shader);
 
         // Draw light cube
         glm::mat4 lightModelMat = glm::mat4(1.0f);
