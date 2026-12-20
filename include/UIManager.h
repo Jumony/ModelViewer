@@ -18,10 +18,15 @@ class UIManager {
 
     void Render();
     glm::vec3 ModelPosition();
+    glm::vec3 ModelRotation();
+    glm::vec3 ModelScale();
 
  private:
     Camera& camera;
-    glm::vec3 modelPosition;
+    glm::vec3 modelPosition = glm::vec3(0.0f, 0.0f, 0.0f);
+    glm::vec3 modelRotation = glm::vec3(0.0f, 0.0f, 0.0f);
+    glm::vec3 modelScale = glm::vec3(1.0f, 1.0f, 1.0f);
+
     glm::vec3 lightPos;
 
     void RenderSettings();

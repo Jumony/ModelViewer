@@ -188,7 +188,10 @@ int main(int argc, char* argv[]) {
 
         glm::mat4 modelMat = glm::mat4(1.0f);
         modelMat = glm::translate(modelMat, ui.ModelPosition());
-        modelMat = glm::scale(modelMat, glm::vec3(1.0f, 1.0f, 1.0f));
+        modelMat = glm::rotate(modelMat, ui.ModelRotation().x, glm::vec3(1.0f, 0.0f, 0.0f));
+        modelMat = glm::rotate(modelMat, ui.ModelRotation().y, glm::vec3(0.0f, 1.0f, 0.0f));
+        modelMat = glm::rotate(modelMat, ui.ModelRotation().z, glm::vec3(0.0f, 0.0f, 1.0f));
+        modelMat = glm::scale(modelMat, ui.ModelScale());
 
         shader.setMat4("projection", projection);
         shader.setMat4("view", view);
