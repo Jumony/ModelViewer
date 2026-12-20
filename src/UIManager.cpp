@@ -55,6 +55,11 @@ void UIManager::RenderSettings() {
             ImGui::InputFloat("Y", &lightPosition.y);
             ImGui::InputFloat("Z", &lightPosition.z);
             ImGui::PopID();
+
+            ImGui::Text("Light Color");
+            ImGui::PushID("LightColor");
+            ImGui::ColorPicker3("ColorPicker", lightColor);
+            ImGui::PopID();
             ImGui::EndTabItem();
         }
 
@@ -91,6 +96,10 @@ glm::vec3 UIManager::ModelScale() {
 
 glm::vec3 UIManager::LightPosition() {
     return lightPosition;
+}
+
+glm::vec4 UIManager::LightColor() {
+    return glm::vec4(lightColor[0], lightColor[1], lightColor[2], 1.0f);
 }
 
 Camera& UIManager::GetCamera() {

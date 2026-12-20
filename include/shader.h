@@ -22,6 +22,7 @@ class Shader {
     void setFloat(const std::string& name, float value);
     void setMat4(const std::string& name, glm::mat4);
     void setVec3(const std::string& name, glm::vec3);
+    void setVec4(const std::string& name, glm::vec4);
 };
 
 Shader::Shader(const char* vertexPath, const char* fragmentPath) {
@@ -116,4 +117,8 @@ void Shader::setMat4(const std::string& name, glm::mat4 value) {
 
 void Shader::setVec3(const std::string& name, glm::vec3 value) {
     glUniform3fv(glGetUniformLocation(ID, name.c_str()), 1, glm::value_ptr(value));
+}
+
+void Shader::setVec4(const std::string& name, glm::vec4 value) {
+    glUniform4fv(glGetUniformLocation(ID, name.c_str()), 1, glm::value_ptr(value));
 }

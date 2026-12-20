@@ -197,7 +197,7 @@ int main(int argc, char* argv[]) {
         shader.setMat4("view", view);
         shader.setMat4("model", modelMat);
 
-        shader.setVec3("lightColor", glm::vec3(1.0f));
+        shader.setVec3("lightColor", ui.LightColor());
         shader.setVec3("lightPos", ui.LightPosition());
 
         model.Draw(shader);
@@ -211,6 +211,7 @@ int main(int argc, char* argv[]) {
         lightSourceShader.setMat4("projection", projection);
         lightSourceShader.setMat4("view", view);
         lightSourceShader.setMat4("model", lightModelMat);
+        lightSourceShader.setVec4("lightColor", ui.LightColor());
         lightVAO.bind();
         glDrawArrays(GL_TRIANGLES, 0, 36);
 
