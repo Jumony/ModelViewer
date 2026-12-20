@@ -239,11 +239,18 @@ void processInput(GLFWwindow* window) {
     if (glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_PRESS) {
         camera.ProcessKeyboard(DOWN, deltaTime);
     }
+    if (glfwGetKey(window, GLFW_KEY_LEFT_ALT) == GLFW_PRESS) {
+        glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+    } else {
+        glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+    }
 }
 
 void mouse_callback(GLFWwindow* window, double xposIn, double yposIn) {
-    if (window == NULL)
+    if (window == NULL || glfwGetInputMode(window, GLFW_CURSOR) == GLFW_CURSOR_NORMAL)  {
+        firstMouse = true;
         return;
+    }
     float xpos = static_cast<float>(xposIn);
     float ypos = static_cast<float>(yposIn);
     
