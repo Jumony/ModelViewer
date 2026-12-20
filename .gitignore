@@ -5,7 +5,6 @@ cmake-build-*/
 *.dll
 *.a
 *.o
-*.obj
 
 # runtime junk
 out.txt

@@ -91,6 +91,7 @@ namespace Mesh {
         uint32_t diffuseNr = 0;
         uint32_t specularNr = 0;
         uint32_t normalNr = 0;
+        uint32_t emissiveNr = 0;
 
         for (uint32_t i = 0; i < textures.size(); i++) {
             glActiveTexture(GL_TEXTURE0 + i);
@@ -101,6 +102,9 @@ namespace Mesh {
             }
             else if (name == "texture_specular") {
                 number = std::to_string(specularNr++);
+            }
+            else if (name == "texture_emissive") {
+                number = std::to_string(emissiveNr++);
             }
             else if (name == "texture_normal") {
                 number = std::to_string(normalNr++);
@@ -113,6 +117,7 @@ namespace Mesh {
         shader.setInt("diffuseCount", diffuseNr);
         shader.setInt("specularCount", specularNr);
         shader.setInt("normalCount", normalNr);
+        shader.setInt("emissiveCount", emissiveNr);
         
         glActiveTexture(GL_TEXTURE0);
 
