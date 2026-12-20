@@ -48,6 +48,13 @@ void UIManager::RenderSettings() {
         if (ImGui::BeginTabItem("Lighting Settings")) {
             ImGui::Text("Lighting Settings");
             ImGui::Separator();
+
+            ImGui::Text("Position");
+            ImGui::PushID("LightPosition");
+            ImGui::InputFloat("X", &lightPosition.x);
+            ImGui::InputFloat("Y", &lightPosition.y);
+            ImGui::InputFloat("Z", &lightPosition.z);
+            ImGui::PopID();
             ImGui::EndTabItem();
         }
 
@@ -73,4 +80,8 @@ glm::vec3 UIManager::ModelRotation() {
 
 glm::vec3 UIManager::ModelScale() {
     return modelScale;
+}
+
+glm::vec3 UIManager::LightPosition() {
+    return lightPosition;
 }

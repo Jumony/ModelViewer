@@ -196,21 +196,21 @@ int main(int argc, char* argv[]) {
         shader.setMat4("projection", projection);
         shader.setMat4("view", view);
         shader.setMat4("model", modelMat);
+
         shader.setVec3("lightColor", glm::vec3(1.0f));
-        shader.setVec3("lightPos", lightPos);
+        shader.setVec3("lightPos", ui.LightPosition());
 
         model.Draw(shader);
 
         // Draw light cube
         glm::mat4 lightModelMat = glm::mat4(1.0f);
-        lightModelMat = glm::translate(lightModelMat, lightPos);
+        lightModelMat = glm::translate(lightModelMat, ui.LightPosition());
         lightModelMat = glm::scale(lightModelMat, glm::vec3(0.2f));
 
         lightSourceShader.use();
         lightSourceShader.setMat4("projection", projection);
         lightSourceShader.setMat4("view", view);
         lightSourceShader.setMat4("model", lightModelMat);
-        lightSourceShader.setVec3("lightPos", lightPos);
         lightVAO.bind();
         glDrawArrays(GL_TRIANGLES, 0, 36);
 
