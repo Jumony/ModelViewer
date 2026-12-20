@@ -6,6 +6,7 @@
 #include "imgui/imconfig.h"
 #include "imgui/backends/imgui_impl_glfw.h"
 #include "imgui/backends/imgui_impl_opengl3.h"
+#include "UIManager.h"
 #include "assimp/Importer.hpp"
 #include "assimp/scene.h"
 #include "assimp/postprocess.h"
@@ -78,6 +79,8 @@ bool firstMouse = true;
 float deltaTime = 0.0f;
 float lastFrame = 0.0f;
 
+bool cursorEnabled = false;
+
 void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 void mouse_callback(GLFWwindow* window, double xpos, double ypos);
 void scroll_callback(GLFWwindow* window, double xoffset, double yoffset);
@@ -133,6 +136,8 @@ int main(int argc, char* argv[]) {
     // changing the pitch
     camera.UpdateCameraVectors();
 
+    UIManager ui(camera);
+
     Shader shader("src/shader.vert", "src/shader.frag");
     Shader lightSourceShader("src/lightSource.vert", "src/lightSource.frag");
 
@@ -160,7 +165,6 @@ int main(int argc, char* argv[]) {
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
-        ImGui::ShowDemoWindow();
 
         double currentFrame = glfwGetTime();
         deltaTime = currentFrame - lastFrame;
@@ -205,6 +209,8 @@ int main(int argc, char* argv[]) {
         lightSourceShader.setVec3("lightPos", lightPos);
         lightVAO.bind();
         glDrawArrays(GL_TRIANGLES, 0, 36);
+
+        ui.Render();
 
         ImGui::Render();
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
@@ -252,8 +258,10 @@ void processInput(GLFWwindow* window) {
     }
     if (glfwGetKey(window, GLFW_KEY_LEFT_ALT) == GLFW_PRESS) {
         glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+        ImGui::GetIO().ConfigFlags &= ~ImGuiConfigFlags_NoMouse;
     } else {
         glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+        ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_NoMouse;
     }
 }
 
