@@ -62,7 +62,8 @@ void Model::loadModel(std::string path) {
         aiMaterial* material = scene->mMaterials[i];
 
         if (material->GetTextureCount(aiTextureType_DIFFUSE) > 0 ||
-            material->GetTextureCount(aiTextureType_SPECULAR) > 0 ) {
+            material->GetTextureCount(aiTextureType_SPECULAR) > 0 ||
+            material->GetTextureCount(aiTextureType_EMISSIVE) > 0) {
             std::cout << "Material has Textures" << '\n';
             hasTextures = true;
             break;
@@ -153,6 +154,8 @@ Mesh::Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene) {
         // Assimp exports bump maps as height maps, even when the image is actually a tangent-space normal map
         std::vector<Mesh::Texture> normalMaps = loadMaterialTextures(material, aiTextureType_HEIGHT, "texture_normal");
         textures.insert(textures.end(), normalMaps.begin(), normalMaps.end());
+        std::vector<Mesh::Texture> emissiveMaps = loadMaterialTextures(material, aiTextureType_EMISSIVE, "texture_emissive");
+        textures.insert(textures.end(), emissiveMaps.begin(), emissiveMaps.end());
     }
 
     return Mesh::Mesh(vertices, indices, textures);

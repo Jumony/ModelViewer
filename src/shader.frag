@@ -2,6 +2,7 @@
 
 #define MAX_DIFFUSE 4
 #define MAX_SPECULAR 4
+#define MAX_EMISSIVE 4
 #define MAX_NORMAL 4
 
 out vec4 FragColor;
@@ -13,10 +14,12 @@ in mat3 TBN;
 
 uniform sampler2D texture_diffuse[MAX_DIFFUSE];
 uniform sampler2D texture_specular[MAX_SPECULAR];
+uniform sampler2D texture_emissive[MAX_EMISSIVE];
 uniform sampler2D texture_normal[MAX_NORMAL];
 
 uniform int diffuseCount;
 uniform int specularCount;
+uniform int emissiveCount;
 uniform int normalCount;
 
 uniform bool hasTextures;
@@ -34,6 +37,11 @@ void main() {
     }
 
     vec4 color = vec4(0.0f);
+    vec3 emissive = vec3(0.0f);
+
+    for (int i = 0; i < emissiveCount; i++) {
+        emissive += texture(texture_emissive[i], TexCoords).rgb;
+    }
 
     vec3 norm = normalize(Normal);
 
@@ -59,6 +67,6 @@ void main() {
         }
     }
 
-    FragColor = color;
+    FragColor = vec4(color.rgb + emissive, color.a);
 }
 
