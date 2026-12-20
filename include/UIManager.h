@@ -24,6 +24,8 @@ class UIManager {
     glm::vec3 LightPosition();
     glm::vec4 LightColor();
 
+    glm::vec3 BackgroundColor();
+
     Camera& GetCamera();
 
  private:
@@ -38,6 +40,8 @@ class UIManager {
     // add an implicit 1.0 as a vec4. This is because the shader wants a vec4. I tried to be clever
     // but it didnt work.
     float lightColor[3] = { 1.0f, 1.0f, 1.0f };
+
+    float backgroundColor[3] = { 0.1f, 0.1f, 0.1f };
 
     void RenderSettings();
 };

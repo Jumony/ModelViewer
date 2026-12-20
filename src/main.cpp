@@ -142,8 +142,6 @@ int main(int argc, char* argv[]) {
     Shader shader("src/shader.vert", "src/shader.frag");
     Shader lightSourceShader("src/lightSource.vert", "src/lightSource.frag");
 
-    glm::vec3 lightPos(1.2f, 1.0f, 2.0f);
-
     VertexBuffer lightVBO(vertices, sizeof(vertices));
     VertexArray lightVAO;
     lightVAO.bind();
@@ -181,7 +179,7 @@ int main(int argc, char* argv[]) {
         glm::mat4 view;
         view = camera.GetViewMatrix();
 
-        glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
+        glClearColor(ui.BackgroundColor().r, ui.BackgroundColor().g, ui.BackgroundColor().b, 1.0);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         shader.use();

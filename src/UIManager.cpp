@@ -76,6 +76,19 @@ void UIManager::RenderSettings() {
             ImGui::EndTabItem();
         }
 
+        if (ImGui::BeginTabItem("Misc.")) {
+            ImGui::Text("Miscellaneous Settings");
+            ImGui::Separator();
+
+            ImGui::PushID("MiscellaneousBackgroundColor");
+            
+            ImGui::Text("Background Color");
+            ImGui::ColorPicker3("ColorPicker", backgroundColor);
+
+            ImGui::PopID();
+            ImGui::EndTabItem();
+        }
+
         ImGui::EndTabBar();
     }
 
@@ -100,6 +113,10 @@ glm::vec3 UIManager::LightPosition() {
 
 glm::vec4 UIManager::LightColor() {
     return glm::vec4(lightColor[0], lightColor[1], lightColor[2], 1.0f);
+}
+
+glm::vec3 UIManager::BackgroundColor() {
+    return glm::vec3(backgroundColor[0], backgroundColor[1], backgroundColor[2]);
 }
 
 Camera& UIManager::GetCamera() {
