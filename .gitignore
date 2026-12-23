@@ -5,6 +5,7 @@ cmake-build-*/
 *.dll
 *.a
 *.o
+imgui.ini
 
 # runtime junk
 out.txt
