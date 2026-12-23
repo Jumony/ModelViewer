@@ -1,6 +1,8 @@
 # ModelViewer
 Welcome to my basic ModelViewer! This is a basic modelViewer that I wrote after completing the introductory OpenGL chapters from [LearnOpenGL](https://learnopengl.com/). This is quite a limited model viewer but it shows off the skills I was able to learn. There are definitely things I could've added to this implementation such as different kinds of light sources but I think my time would be better spent just progressing through the chapters and learning more (I already know how point lights, directional lights, etc. work. I would just rather continue with the book). You may have some trouble compiling this but I also don't want to spend too much time trying to make this cross-compatible. I've left some troubleshooting tips below.
 
+![Backpack Model](./images/image.png "Backpack.obj model loaded into the program")
+
 ## Requirements
 - Windows 10/11 (64-bit)
 - A GPU and drivers supporting OpenGL 3.3 or newer
